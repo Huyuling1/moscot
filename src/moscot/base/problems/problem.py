@@ -692,6 +692,10 @@ class OTProblem(BaseProblem):
 
             logger.info(f"Computing pca with `n_comps={n_comps}` for `xy` using `{msg}`")
             data = sc.pp.pca(data, n_comps=n_comps, **kwargs)
+            x1 = adata.obsm['spatial_norm']
+            y1 = adata_y.obsm['spatial_norm']
+            data1 = concat(x1,y1)
+            data = np.hstack([data, data1])
             if scaler is not None:
                 data = scaler.fit_transform(data)
             return TaggedArray(data[:n], data[n:], tag=Tag.POINT_CLOUD)
